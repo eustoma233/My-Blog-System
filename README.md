@@ -36,9 +36,8 @@
 
 ## 📸 项目预览
 
-*(建议你在本地截一张你博客最新的唯美首页图，传到 GitHub 上，然后把链接放在这里)*
 <!-- <div align="center">
-  <img src="你的截图链接" width="90%" />
+  <img src="https://github.com/eustoma233/My-Blog-System/blob/main/docs/images/fb15844569ffe5a72de0450b10ca284e.png" width="90%" alt="博客首页预览" />
 </div> -->
 
 ---
