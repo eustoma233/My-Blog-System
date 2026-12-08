@@ -36,9 +36,9 @@
 
 ## 📸 项目预览
 
-<!-- <div align="center">
+ <div align="center">
   <img src="https://github.com/eustoma233/My-Blog-System/blob/main/docs/images/fb15844569ffe5a72de0450b10ca284e.png" width="90%" alt="博客首页预览" />
-</div> -->
+</div>
 
 ---
 
