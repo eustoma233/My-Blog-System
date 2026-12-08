@@ -1,0 +1,269 @@
+@import "tailwindcss";
+
+/* Tailwind CSS 4 class-based dark mode */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* 防止滚动条出现/消失导致页面抖动 — 始终显示滚动条 */
+html {
+  overflow-y: scroll;
+}
+
+/* 禁用页面文字选中（输入框和代码块除外） */
+body {
+  background-color: #050208;
+  color: #f5f3ff;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+input, textarea, [contenteditable], .prose, code, pre {
+  -webkit-user-select: text;
+  user-select: text;
+}
+
+/* ========== 毛玻璃基础样式 ========== */
+
+/* backdrop-filter 由 Tailwind 类自行处理，不全局覆盖 */
+
+/* 毛玻璃卡片 —— 黑紫主题 */
+.glass-card {
+  background: rgba(8, 3, 15, 0.55);
+  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
+  border: 1px solid rgba(168, 85, 247, 0.22);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.35), 0 0 32px -20px rgba(168, 85, 247, 0.7);
+  border-radius: 16px;
+}
+
+.dark .glass-card {
+  background: rgba(8, 3, 15, 0.62);
+  border-color: rgba(168, 85, 247, 0.26);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.42), 0 0 34px -18px rgba(168, 85, 247, 0.65);
+}
+
+/* 毛玻璃按钮 */
+.glass-button {
+  background: rgba(15, 8, 28, 0.5);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(168, 85, 247, 0.25);
+  border-radius: 12px;
+  color: #f5f3ff;
+  transition: all 0.3s ease;
+}
+
+.glass-button:hover {
+  background: rgba(88, 28, 135, 0.35);
+  border-color: rgba(192, 132, 252, 0.45);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 18px rgba(168, 85, 247, 0.18);
+}
+
+/* 毛玻璃输入框 */
+.glass-input {
+  background: rgba(15, 8, 28, 0.5);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(168, 85, 247, 0.25);
+  border-radius: 12px;
+  padding: 0.75rem 1rem;
+  color: #f5f3ff;
+  outline: none;
+  transition: all 0.3s ease;
+}
+
+.glass-input::placeholder {
+  color: rgba(233, 213, 255, 0.45);
+}
+
+.glass-input:focus {
+  border-color: rgba(192, 132, 252, 0.6);
+  box-shadow: 0 0 0 3px rgba(168, 85, 247, 0.15);
+}
+
+/* 蝴蝶 JPG 去黑底：亮度遮罩 + screen 混合，避免出现黑色矩形 */
+.butterfly-mask {
+  -webkit-mask-image: url("/images/butterfly.jpg");
+  -webkit-mask-mode: luminance;
+  -webkit-mask-size: contain;
+  -webkit-mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-image: url("/images/butterfly.jpg");
+  mask-mode: luminance;
+  mask-size: contain;
+  mask-repeat: no-repeat;
+  mask-position: center;
+}
+
+/* 头像星轨外环：亮度遮罩去黑底，20s 缓慢旋转 */
+@keyframes avatar-frame-rotate {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.avatar-frame-spin {
+  animation: avatar-frame-rotate 20s linear infinite;
+  will-change: transform;
+}
+
+.avatar-frame-mask {
+  -webkit-mask-image: url("/images/avatar-frame.png");
+  -webkit-mask-mode: luminance;
+  -webkit-mask-size: contain;
+  -webkit-mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-image: url("/images/avatar-frame.png");
+  mask-mode: luminance;
+  mask-size: contain;
+  mask-repeat: no-repeat;
+  mask-position: center;
+}
+
+/* ========== 自定义滚动条 ========== */
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(168, 85, 247, 0.4);
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(217, 70, 239, 0.8);
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(168, 85, 247, 0.4) transparent;
+}
+
+/* ========== 背景渐变动画 ========== */
+
+@keyframes gradient-flow {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.gradient-background {
+  background-size: 400% 400%;
+  animation: gradient-flow 15s ease infinite;
+}
+
+/* ========== 文字截断 ========== */
+
+.line-clamp-1 {
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.line-clamp-2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* ========== 暗色模式背景增强 ========== */
+
+.dark body {
+  background: linear-gradient(135deg, #07020d 0%, #1b0f2b 25%, #2a1040 50%, #1b0f2b 75%, #07020d 100%);
+  background-size: 400% 400%;
+  animation: gradient-flow 20s ease infinite;
+}
+
+/* Live2D 看板娘层级 */
+#waifu {
+  z-index: 40 !important;
+}
+
+#waifu-toggle {
+  z-index: 40 !important;
+}
+
+/* 移动端隐藏看板娘 */
+@media (max-width: 767px) {
+  #waifu,
+  #waifu-toggle {
+    display: none !important;
+  }
+}
+
+/* Recharts 去掉点击黑框 + 交互样式 */
+.recharts-wrapper *:focus,
+.recharts-wrapper *:focus-visible {
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+.recharts-wrapper svg {
+  outline: none !important;
+}
+
+.recharts-pie-sector {
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+}
+
+.recharts-pie-sector {
+  transition: transform 0.2s ease;
+  transform-origin: center;
+}
+
+.recharts-pie-sector:hover {
+  transform: scale(1.06);
+  filter: brightness(1.1);
+}
+
+.recharts-dot {
+  cursor: pointer;
+  transition: r 0.15s ease;
+}
+
+.recharts-dot:hover {
+  r: 6;
+}
+
+.recharts-tooltip-cursor {
+  stroke: rgba(99, 102, 241, 0.2) !important;
+}
+
+/* function-plot 坐标标签不被裁剪 */
+.function-plot svg {
+  overflow: visible !important;
+}
+
+.function-plot .tick text,
+.function-plot .axis-label {
+  fill: rgba(148, 163, 184, 0.7);
+  font-size: 11px;
+}
+
+@keyframes icon-jelly {
+  0%   { transform: rotate(0deg) scale(1); }
+  15%  { transform: rotate(8deg) scale(1.05); transform-origin: bottom right; }
+  30%  { transform: rotate(-10deg) scale(1.08); transform-origin: bottom left; }
+  45%  { transform: rotate(5deg) scale(1.04); transform-origin: bottom right; }
+  60%  { transform: rotate(-4deg) scale(1.02); transform-origin: bottom left; }
+  75%  { transform: rotate(2deg) scale(1.01); transform-origin: bottom right; }
+  100% { transform: rotate(0deg) scale(1); }
+}

@@ -1,0 +1,13 @@
+node_modules/
+node_modules_bak/
+.next/
+.next_bak/
+dist/
+venv/
+__pycache__/
+*.zip
+*.exe
+.env
+*.log
+.vs/
+Kirameku/public/live2d/
